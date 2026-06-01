@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎈 果果 61 儿童节快乐！</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 12s ease infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        @keyframes gradientShift {
+            0%,100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* 气球 */
+        .balloon {
+            position: fixed;
+            bottom: -150px;
+            font-size: 60px;
+            animation: floatUp linear infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+            50% { transform: translateY(-50vh) rotate(15deg) scale(1.1); }
+            100% { transform: translateY(-110vh) rotate(-10deg) scale(0.8); opacity: 0; }
+        }
+
+        /* 星星 */
+        .star {
+            position: fixed;
+            animation: twinkle ease-in-out infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+        @keyframes twinkle {
+            0%,100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.3); }
+        }
+
+        /* 主卡片 */
+        .card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255,255,255,0.95);
+            border-radius: 30px;
+            padding: 60px 50px;
+            text-align: center;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.2), 0 0 100px rgba(255,255,255,0.3);
+            max-width: 650px;
+            width: 90%;
+            animation: cardBounce 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes cardBounce {
+            0% { transform: scale(0.3) translateY(100px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        .emoji-banner {
+            font-size: 100px;
+            animation: bannerFloat 2s ease-in-out infinite;
+            margin-bottom: 10px;
+        }
+        @keyframes bannerFloat {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        h1 {
+            font-size: 2.8em;
+            background: linear-gradient(135deg, #f5576c, #f093fb, #4facfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .name {
+            font-size: 3.5em;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: rainbow 3s linear infinite;
+        }
+        @keyframes rainbow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        .message {
+            font-size: 1.3em;
+            color: #555;
+            margin: 20px 0;
+            line-height: 2;
+        }
+
+        .highlights {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin: 25px 0;
+        }
+        .tag {
+            background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            color: #fff;
+            font-weight: bold;
+            animation: popIn 0.5s ease backwards;
+        }
+        .tag:nth-child(1) { animation-delay: 0.3s; background: linear-gradient(135deg, #ff9a9e, #fad0c4); }
+        .tag:nth-child(2) { animation-delay: 0.5s; background: linear-gradient(135deg, #a1c4fd, #c2e9fb); }
+        .tag:nth-child(3) { animation-delay: 0.7s; background: linear-gradient(135deg, #fbc2eb, #a6c1ee); }
+        .tag:nth-child(4) { animation-delay: 0.9s; background: linear-gradient(135deg, #84fab0, #8fd3f4); }
+        .tag:nth-child(5) { animation-delay: 1.1s; background: linear-gradient(135deg, #fccb90, #d57eeb); }
+        .tag:nth-child(6) { animation-delay: 1.3s; background: linear-gradient(135deg, #fa709a, #fee140); }
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            80% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .date {
+            margin-top: 25px;
+            font-size: 1.1em;
+            color: #999;
+        }
+
+        .heart {
+            display: inline-block;
+            animation: heartbeat 0.8s ease infinite;
+        }
+        @keyframes heartbeat {
+            0%,100% { transform: scale(1); }
+            25% { transform: scale(1.3); }
+            50% { transform: scale(1); }
+        }
+
+        /* 纸屑 */
+        .confetti {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            animation: confettiFall linear infinite;
+            z-index: 5;
+            pointer-events: none;
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* SVG 彩虹 */
+        .rainbow-svg {
+            width: 200px;
+            margin: 0 auto -10px;
+            animation: rainbowFloat 3s ease-in-out infinite;
+        }
+        @keyframes rainbowFloat {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @media (max-width: 500px) {
+            .card { padding: 35px 25px; }
+            h1 { font-size: 1.8em; }
+            .name { font-size: 2.5em; }
+            .emoji-banner { font-size: 60px; }
+            .message { font-size: 1em; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 纸屑 -->
+    <div id="confetti-container"></div>
+
+    <!-- 气球 -->
+    <div id="balloon-container"></div>
+
+    <!-- 星星 -->
+    <div id="star-container"></div>
+
+    <!-- 主卡片 -->
+    <div class="card">
+        <div class="emoji-banner">🎈🎉🎁</div>
+        
+        <svg class="rainbow-svg" viewBox="0 0 200 60">
+            <path d="M 10 55 Q 50 5, 100 55" fill="none" stroke="#ff6b6b" stroke-width="8" stroke-linecap="round"/>
+            <path d="M 20 55 Q 60 15, 110 55" fill="none" stroke="#ffd93d" stroke-width="8" stroke-linecap="round" transform="translate(0, -12)"/>
+            <path d="M 30 55 Q 70 25, 120 55" fill="none" stroke="#6bcb77" stroke-width="8" stroke-linecap="round" transform="translate(0, -24)"/>
+            <path d="M 40 55 Q 80 35, 130 55" fill="none" stroke="#4d96ff" stroke-width="8" stroke-linecap="round" transform="translate(0, -36)"/>
+            <path d="M 50 55 Q 90 45, 140 55" fill="none" stroke="#a18cd1" stroke-width="8" stroke-linecap="round" transform="translate(0, -48)"/>
+        </svg>
+
+        <h1>祝 <span class="name">果果</span></h1>
+        <h1>六一儿童节快乐！</h1>
+
+        <div class="message">
+            🌟 愿你像星星一样闪亮<br>
+            🌸 像花朵一样绽放<br>
+            🎠 像旋转木马一样快乐<br>
+            永远保持童真和好奇心 <span class="heart">❤️</span>
+        </div>
+
+        <div class="highlights">
+            <span class="tag">🍭 天天开心</span>
+            <span class="tag">🎨 创意无限</span>
+            <span class="tag">🚀 梦想成真</span>
+            <span class="tag">🧸 健康成长</span>
+            <span class="tag">🥳 无忧无虑</span>
+            <span class="tag">💖 永远可爱</span>
+        </div>
+
+        <p class="date">🎈 2026.06.01 · 儿童节</p>
+    </div>
+
+    <script>
+        // 🎈 气球
+        const balloonEmojis = ['🎈','🎈','🎈','🎊','🎉','🎀','🎁','🦄','🌈','⭐','🍭','🧸'];
+        const balloonContainer = document.getElementById('balloon-container');
+        
+        function createBalloon() {
+            const balloon = document.createElement('span');
+            balloon.className = 'balloon';
+            balloon.textContent = balloonEmojis[Math.floor(Math.random() * balloonEmojis.length)];
+            balloon.style.left = Math.random() * 100 + '%';
+            balloon.style.animationDuration = (8 + Math.random() * 10) + 's';
+            balloon.style.animationDelay = Math.random() * 3 + 's';
+            balloon.style.fontSize = (40 + Math.random() * 60) + 'px';
+            balloonContainer.appendChild(balloon);
+            
+            setTimeout(() => balloon.remove(), 15000);
+        }
+        
+        setInterval(createBalloon, 800);
+        for(let i = 0; i < 8; i++) setTimeout(createBalloon, i * 400);
+
+        // ✨ 星星
+        const starContainer = document.getElementById('star-container');
+        const starEmojis = ['✨','⭐','🌟','💫','⭐'];
+        
+        function createStar() {
+            const star = document.createElement('span');
+            star.className = 'star';
+            star.textContent = starEmojis[Math.floor(Math.random() * starEmojis.length)];
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.fontSize = (20 + Math.random() * 40) + 'px';
+            star.style.animationDuration = (2 + Math.random() * 3) + 's';
+            starContainer.appendChild(star);
+        }
+        
+        for(let i = 0; i < 20; i++) createStar();
+
+        // 🎊 纸屑
+        const confettiContainer = document.getElementById('confetti-container');
+        const colors = ['#ff6b6b','#ffd93d','#6bcb77','#4d96ff','#a18cd1','#f093fb','#ff9a9e','#f5576c'];
+        
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.animationDuration = (3 + Math.random() * 5) + 's';
+            confetti.style.animationDelay = Math.random() * 2 + 's';
+            confetti.style.width = (8 + Math.random() * 14) + 'px';
+            confetti.style.height = (8 + Math.random() * 14) + 'px';
+            confettiContainer.appendChild(confetti);
+            
+            setTimeout(() => confetti.remove(), 8000);
+        }
+        
+        setInterval(createConfetti, 200);
+        for(let i = 0; i < 20; i++) setTimeout(createConfetti, i * 150);
+    </script>
+</body>
+</html>
